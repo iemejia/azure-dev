@@ -31,3 +31,13 @@ all existing imports or declarations.
 
 - When reviewing command input resolution, explicit CLI args and flags should win over defaults. Do not prompt the user toward a different default when they provided a valid new value; reserve prompts for ambiguous choices and preserve deterministic `--no-prompt` behavior for CI/scripts.
 - When filtering AI models or quota data by location, keep location-specific usage data associated with only the models available in that location. Empty or unknown usage data from an unrelated location must not make a model eligible elsewhere; add regression coverage for cross-location quota cases.
+
+## Test coverage for symmetrical code paths
+
+When a function handles two structurally identical flows (e.g., subscription selection **and**
+location selection, or subscription cancellation **and** location cancellation), ensure tests cover
+both flows. A recurring review pattern is: tests fully exercise the subscription path but omit the
+matching location path, leaving one side unguarded. For every scenario exercised on one side of a
+symmetric pair, add the corresponding test for the other side.
+
+_Source: [#8868](https://github.com/Azure/azure-dev/pull/8868), [#8874](https://github.com/Azure/azure-dev/pull/8874), [#8876](https://github.com/Azure/azure-dev/pull/8876), [#8883](https://github.com/Azure/azure-dev/pull/8883)_
