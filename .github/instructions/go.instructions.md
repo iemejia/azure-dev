@@ -31,3 +31,12 @@ all existing imports or declarations.
 
 - When reviewing command input resolution, explicit CLI args and flags should win over defaults. Do not prompt the user toward a different default when they provided a valid new value; reserve prompts for ambiguous choices and preserve deterministic `--no-prompt` behavior for CI/scripts.
 - When filtering AI models or quota data by location, keep location-specific usage data associated with only the models available in that location. Empty or unknown usage data from an unrelated location must not make a model eligible elsewhere; add regression coverage for cross-location quota cases.
+
+## Test coverage quality
+
+- When testing a cleanup or side-effecting helper, assert the actual output state (e.g. that
+  specific map keys were written or cleared) rather than only that a stub or seam was invoked.
+  Stub-only assertions pass even when the production helper is a no-op or returns nil; always
+  verify the real effect on shared state.
+
+  _Source: [#9326](https://github.com/Azure/azure-dev/pull/9326)_
